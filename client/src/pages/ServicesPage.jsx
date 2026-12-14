@@ -15,7 +15,7 @@ import {
   Star,
 } from 'lucide-react';
 import { api, formatINR, useAuth } from '../lib/api';
-import { SectorBadgeIcon, ServiceCover } from '../components/Visuals';
+import { SectorBadgeIcon, ServiceCover, StarRating } from '../components/Visuals';
 
 export function ServicesPage() {
   const { user, refreshMe } = useAuth();
@@ -99,7 +99,7 @@ export function ServicesPage() {
         <div className="grid items-center gap-6 lg:grid-cols-[1.25fr_0.75fr]">
           <div className="space-y-4">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800">
-              ★ Discover • Compare • Book
+              <Star size={12} className="fill-amber-400 text-amber-400" /> Discover · Compare · Book
             </span>
             <h1 className="text-3xl font-extrabold sm:text-4xl">
               Explore <span className="text-blue-600">Services</span>
@@ -243,8 +243,8 @@ export function ServicesPage() {
             <div className="flex gap-1.5">
               {[
                 { val: '', label: 'Any' },
-                { val: '4', label: '4★+' },
-                { val: '4.8', label: '4.8★+' },
+                { val: '4', label: '4.0+' },
+                { val: '4.8', label: '4.8+' },
               ].map((r) => (
                 <button
                   key={r.label}
@@ -380,8 +380,8 @@ export function ServicesPage() {
                             <SectorBadgeIcon category={svc.category} size={16} className="p-2 rounded-full" />
                             <h3 className="truncate text-base font-extrabold">{svc.title}</h3>
                           </div>
-                          <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-bold text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
-                            ★ {Number(svc.ratingAvg || 4.8).toFixed(1)} ({svc.reviewCount || 0})
+                          <span className="shrink-0 rounded-full bg-amber-50 px-2 py-0.5 text-xs dark:bg-amber-950/60">
+                            <StarRating rating={svc.ratingAvg} count={svc.reviewCount || 0} />
                           </span>
                         </div>
 

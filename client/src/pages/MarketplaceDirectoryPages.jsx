@@ -17,7 +17,7 @@ import {
   Users,
 } from 'lucide-react';
 import { api, formatDate, formatINR, useAuth } from '../lib/api';
-import { ServiceCover, TierBadge, UserAvatar } from '../components/Visuals';
+import { ServiceCover, StarRating, TierBadge, UserAvatar } from '../components/Visuals';
 
 const POPULAR_SKILLS = ['React.js', 'Node.js', 'Python', 'Figma', 'UI/UX Design', 'Digital Marketing', 'GST & Tax'];
 
@@ -84,7 +84,7 @@ export function ProfessionalsPage() {
         <div className="grid items-center gap-6 lg:grid-cols-[1.25fr_0.75fr]">
           <div className="space-y-4">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-700 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-300">
-              ★ Trusted Professionals
+              <Star size={12} className="fill-amber-400 text-amber-400" /> Trusted Professionals
             </span>
             <h1 className="text-3xl font-extrabold sm:text-4xl">
               Find the Right <span className="text-blue-600">Professionals</span>
@@ -264,9 +264,8 @@ export function ProfessionalsPage() {
                         <div className="min-w-0">
                           <h3 className="truncate text-base font-extrabold">{pro.name}</h3>
                           <p className="truncate text-xs text-slate-500">{pro.headline}</p>
-                          <p className="mt-1 text-xs font-bold text-amber-600">
-                            ★ {Number(pro.ratingAvg || 4.8).toFixed(1)}{' '}
-                            <span className="font-normal text-slate-400">({pro.reviewCount || 0} reviews)</span>
+                          <p className="mt-1 text-xs">
+                            <StarRating rating={pro.ratingAvg} count={`${pro.reviewCount || 0} reviews`} />
                           </p>
                         </div>
                       </div>
@@ -389,8 +388,9 @@ export function BusinessesPage() {
                   <div>
                     <h2 className="text-lg font-extrabold">{biz.businessName || biz.name}</h2>
                     <p className="text-xs text-slate-500">{biz.businessType || biz.headline}</p>
-                    <p className="mt-1 text-xs font-semibold text-amber-600">
-                      ★ {Number(biz.ratingAvg || 4.8).toFixed(1)} ({biz.reviewCount || 0} reviews) • Team of {biz.teamSize || 5}
+                    <p className="mt-1 flex items-center gap-2 text-xs font-semibold text-slate-500">
+                      <StarRating rating={biz.ratingAvg} count={`${biz.reviewCount || 0} reviews`} />
+                      <span>• Team of {biz.teamSize || 5}</span>
                     </p>
                   </div>
                 </div>
@@ -468,7 +468,7 @@ export function ProviderProfilePage() {
               <div className="flex flex-wrap gap-4 text-xs text-slate-500">
                 <span className="flex items-center gap-1"><MapPin size={13} className="text-blue-600" /> {provider.city}</span>
                 <span>{provider.experienceYears}+ years experience</span>
-                <span className="font-bold text-amber-600">★ {provider.ratingAvg} ({provider.reviewCount} reviews)</span>
+                <StarRating rating={provider.ratingAvg} count={`${provider.reviewCount} reviews`} />
                 <span>{provider.completedCount || 0} completed jobs</span>
               </div>
             </div>
@@ -533,7 +533,7 @@ export function ProviderProfilePage() {
               <div key={r._id} className="rounded-2xl border border-slate-100 p-4 dark:border-slate-800">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-sm">{r.author?.name || 'Customer'}</span>
-                  <span className="text-xs font-bold text-amber-500">{'★'.repeat(r.rating)}</span>
+                  <StarRating rating={r.rating} showStars />
                 </div>
                 <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">{r.comment}</p>
                 <p className="mt-2 text-[11px] text-slate-400">{formatDate(r.createdAt)}</p>

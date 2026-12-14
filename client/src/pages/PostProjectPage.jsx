@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   ArrowRight,
   BadgeCheck,
+  Check,
   CheckCircle2,
   Clock,
   Layers,
@@ -182,7 +183,9 @@ export function PostProjectPage() {
           </div>
 
           <div className="rounded-2xl border border-blue-100 bg-white/90 p-4 shadow-md dark:border-slate-700 dark:bg-slate-900 lg:max-w-sm">
-            <p className="text-xs font-extrabold text-blue-700 dark:text-sky-300">✨ Plain-Language Need Translator</p>
+            <p className="flex items-center gap-1.5 text-xs font-extrabold text-blue-700 dark:text-sky-300">
+              <Sparkles size={13} /> Plain-Language Need Translator
+            </p>
             <p className="mt-1 text-[11px] text-slate-500">Not technical? Just explain what you want in everyday words:</p>
             <div className="mt-2.5 flex gap-2">
               <input
@@ -218,7 +221,7 @@ export function PostProjectPage() {
                 step >= s.num ? 'bg-blue-600 text-white shadow-sm' : 'bg-slate-100 text-slate-500 dark:bg-slate-800'
               }`}
             >
-              {step > s.num ? '✓' : s.num}
+              {step > s.num ? <Check size={14} /> : s.num}
             </span>
             <div className="min-w-0">
               <p className={`truncate text-xs font-extrabold ${step === s.num ? 'text-blue-700 dark:text-sky-300' : ''}`}>

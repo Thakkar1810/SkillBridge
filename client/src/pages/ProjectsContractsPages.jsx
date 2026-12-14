@@ -4,6 +4,7 @@ import {
   CheckCircle2,
   FileCheck2,
   FolderKanban,
+  Info,
   Printer,
   RotateCcw,
   Scale,
@@ -207,9 +208,9 @@ export function ProjectDetailPage() {
                   </div>
                   <button
                     onClick={() => setMatchModal(m)}
-                    className="shrink-0 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-extrabold text-emerald-700 hover:bg-emerald-100 cursor-pointer"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-extrabold text-emerald-700 hover:bg-emerald-100 cursor-pointer"
                   >
-                    {m.score}% Match ⓘ
+                    {m.score}% Match <Info size={12} />
                   </button>
                 </div>
                 <ul className="space-y-1 text-[11px] text-slate-600 dark:text-slate-300">
@@ -288,9 +289,9 @@ export function ProjectDetailPage() {
                         {appItem.match && (
                           <button
                             onClick={() => setMatchModal(appItem.match)}
-                            className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-extrabold text-emerald-700 cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-extrabold text-emerald-700 cursor-pointer"
                           >
-                            {appItem.match.score}% Match ⓘ
+                            {appItem.match.score}% Match <Info size={12} />
                           </button>
                         )}
                       </div>

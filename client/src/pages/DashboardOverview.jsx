@@ -19,6 +19,7 @@ import {
   Building2,
   CalendarCheck,
   FolderKanban,
+  Info,
   Rocket,
   Sparkles,
   Star,
@@ -28,7 +29,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { api, formatDate, formatINR, formatTimeAgo, useAuth } from '../lib/api';
-import { BridgeMatchModal, SectorBadgeIcon, StatusPill, UserAvatar } from '../components/Visuals';
+import { BridgeMatchModal, SectorBadgeIcon, StarRating, StatusPill, UserAvatar } from '../components/Visuals';
 
 export function DashboardOverview() {
   const { user } = useAuth();
@@ -70,7 +71,7 @@ function MemberOverview() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl font-extrabold sm:text-3xl">
-              👋 Welcome back, <span className="text-blue-600">{(user.businessName || user.name).split(' ')[0]}!</span>
+              Welcome back, <span className="text-blue-600">{(user.businessName || user.name).split(' ')[0]}</span>
             </h1>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
               {isProvider
@@ -127,8 +128,8 @@ function MemberOverview() {
               <p className="text-xs text-slate-500">Your Rating</p>
             </div>
           </div>
-          <span className="rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-700 dark:bg-amber-950 dark:text-amber-300">
-            ★ Verified
+          <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-700 dark:bg-amber-950 dark:text-amber-300">
+            <Star size={11} className="fill-amber-400 text-amber-400" /> Verified
           </span>
         </div>
 
@@ -274,7 +275,7 @@ function MemberOverview() {
                   reasons: [
                     `Strong expertise in ${(pro.skills || []).slice(0, 3).join(', ')}`,
                     `${pro.experienceYears}+ years verified experience in ${pro.city}`,
-                    `${pro.ratingAvg}★ verified rating (${pro.reviewCount} reviews)`,
+                    `${pro.ratingAvg}/5 verified rating (${pro.reviewCount} reviews)`,
                   ],
                 };
                 return (
@@ -285,16 +286,18 @@ function MemberOverview() {
                     <div>
                       <p className="truncate text-xs font-extrabold">{pro.name}</p>
                       <p className="truncate text-[11px] text-slate-500">{pro.headline}</p>
-                      <p className="mt-1 text-[11px] font-bold text-amber-600">★ {pro.ratingAvg} ({pro.reviewCount})</p>
+                      <p className="mt-1 flex justify-center text-[11px]">
+                        <StarRating rating={pro.ratingAvg} count={pro.reviewCount} />
+                      </p>
                     </div>
                     <Link to={`/professionals/${pro._id}`} className="block rounded-xl border border-blue-200 py-1 text-[11px] font-bold text-blue-700 hover:bg-blue-50 dark:border-slate-700 dark:text-sky-300">
                       View Profile →
                     </Link>
                     <button
                       onClick={() => setMatchModal(mockMatch)}
-                      className="w-full rounded-full bg-emerald-50 py-1 text-[11px] font-extrabold text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 cursor-pointer"
+                      className="flex w-full items-center justify-center gap-1 rounded-full bg-emerald-50 py-1 text-[11px] font-extrabold text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 cursor-pointer"
                     >
-                      {matchScore}% Match ⓘ
+                      {matchScore}% Match <Info size={12} />
                     </button>
                   </div>
                 );
@@ -344,7 +347,7 @@ function AdminOverview() {
     <div className="space-y-6">
       {/* Welcome Back Admin Banner */}
       <div className="rounded-3xl border border-blue-100 bg-gradient-to-r from-[#eef5ff] via-white to-[#dff3ff] px-6 py-6 dark:border-slate-800 dark:from-slate-900 dark:to-blue-950/60">
-        <h1 className="text-2xl font-extrabold sm:text-3xl">👋 Welcome Back, Admin!</h1>
+        <h1 className="text-2xl font-extrabold sm:text-3xl">Welcome Back, Admin</h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
           Here’s what’s happening across your SkillBridge platform today.
         </p>
@@ -477,7 +480,9 @@ function AdminOverview() {
                   <UserAvatar name={p.name} size="sm" verified={p.verified} />
                   <div className="min-w-0">
                     <p className="truncate text-xs font-extrabold">{p.name}</p>
-                    <p className="truncate text-[11px] text-slate-500">★ {p.ratingAvg} ({p.reviewCount} reviews)</p>
+                    <p className="truncate text-[11px] text-slate-500">
+                      <StarRating rating={p.ratingAvg} count={`${p.reviewCount} reviews`} />
+                    </p>
                   </div>
                 </div>
                 <span className="text-xs font-extrabold text-blue-600">{formatINR(p.hourlyRateMin)}/hr</span>

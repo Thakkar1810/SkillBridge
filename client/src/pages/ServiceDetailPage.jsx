@@ -13,7 +13,7 @@ import {
   Users,
 } from 'lucide-react';
 import { api, formatDate, formatINR, useAuth } from '../lib/api';
-import { ServiceCover, TierBadge, UserAvatar } from '../components/Visuals';
+import { ServiceCover, StarRating, TierBadge, UserAvatar } from '../components/Visuals';
 
 export function ServiceDetailPage() {
   const { id } = useParams();
@@ -131,8 +131,8 @@ export function ServiceDetailPage() {
                     {service.subcategory}
                   </span>
                 )}
-                <span className="ml-auto text-sm font-bold text-amber-600">
-                  ★ {Number(service.ratingAvg || 4.8).toFixed(1)} ({service.reviewCount || 0} reviews)
+                <span className="ml-auto text-sm">
+                  <StarRating rating={service.ratingAvg} count={`${service.reviewCount || 0} reviews`} />
                 </span>
               </div>
 
@@ -204,7 +204,7 @@ export function ServiceDetailPage() {
                   <div key={r._id} className="rounded-xl border border-slate-100 p-4 dark:border-slate-800">
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-bold">{r.author?.name || 'Verified User'}</span>
-                      <span className="text-xs font-bold text-amber-500">{'★'.repeat(r.rating)}</span>
+                      <StarRating rating={r.rating} showStars />
                     </div>
                     <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{r.comment}</p>
                     <p className="mt-1 text-[11px] text-slate-400">{formatDate(r.createdAt)}</p>

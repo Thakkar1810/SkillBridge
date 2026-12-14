@@ -10,17 +10,25 @@ import {
 } from '../lib/auth.js';
 import { DEFAULT_WEEKLY_HOURS, generateDaySlots } from '../lib/policies.js';
 import { pushNotification } from '../lib/notify.js';
+import { isValidEmail, validatePasswordStrength } from '../lib/validation.js';
 
 export const accountRouter = Router();
 
 accountRouter.post('/auth/register', async (req, res, next) => {
   try {
-    const { name, email, password, role = 'customer', city = 'Ahmedabad', businessName = '', skills = [] } = req.body;
-    if (!name || !email || !password) {
-      return res.status(400).json({ error: 'Name, email, and password are required.' });
+    const { name, email, password, confirmPassword, role = 'customer', city = 'Ahmedabad', businessName = '', skills = [] } = req.body;
+    if (!name || !String(name).trim() || !email || !password) {
+      return res.status(400).json({ error: 'Full name, email, and password are required.' });
     }
-    if (String(password).length < 6) {
-      return res.status(400).json({ error: 'Password must be at least 6 characters.' });
+    if (!isValidEmail(email)) {
+      return res.status(400).json({ error: 'Please enter a valid email address.' });
+    }
+    const pwCheck = validatePasswordStrength(password);
+    if (!pwCheck.valid) {
+      return res.status(400).json({ error: pwCheck.message });
+    }
+    if (confirmPassword !== undefined && password !== confirmPassword) {
+      return res.status(400).json({ error: 'Password and confirm password do not match.' });
     }
     const allowedRoles = ['customer', 'business', 'professional'];
     const safeRole = allowedRoles.includes(role) ? role : 'customer';
@@ -105,6 +113,31 @@ accountRouter.post('/auth/demo', async (req, res, next) => {
 
 accountRouter.get('/auth/me', requireAuth, (req, res) => {
   res.json({ user: serializeUser(req.user) });
+});
+
+accountRouter.post('/auth/change-password', requireAuth, async (req, res, next) => {
+  try {
+    const { currentPassword, newPassword, confirmPassword } = req.body;
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ error: 'Current password and new password are required.' });
+    }
+    const matches = await comparePassword(currentPassword, req.user.passwordHash);
+    if (!matches) {
+      return res.status(401).json({ error: 'Current password is incorrect.' });
+    }
+    const pwCheck = validatePasswordStrength(newPassword);
+    if (!pwCheck.valid) {
+      return res.status(400).json({ error: pwCheck.message });
+    }
+    if (confirmPassword !== undefined && newPassword !== confirmPassword) {
+      return res.status(400).json({ error: 'New password and confirm password do not match.' });
+    }
+    req.user.passwordHash = await hashPassword(newPassword);
+    await req.user.save();
+    return res.json({ ok: true, message: 'Password updated successfully.' });
+  } catch (err) {
+    return next(err);
+  }
 });
 
 accountRouter.get('/profile', requireAuth, (req, res) => {

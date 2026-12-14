@@ -6,6 +6,7 @@ import {
   BadgeCheck,
   Briefcase,
   Building2,
+  Check,
   CheckCircle2,
   Code2,
   MapPin,
@@ -164,7 +165,9 @@ export function LandingPage() {
             <div className="mb-6 grid grid-cols-3 gap-2.5 text-center">
               <div className="rounded-2xl border border-blue-100 bg-blue-50/70 p-2.5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
                 <p className="text-xs font-extrabold text-blue-700 dark:text-sky-300">92% Match</p>
-                <p className="text-[11px] text-emerald-600 font-semibold">Best for you ✓</p>
+                <p className="inline-flex items-center justify-center gap-1 text-[11px] font-semibold text-emerald-600">
+                  Best for you <Check size={11} />
+                </p>
               </div>
               <div className="rounded-2xl border border-emerald-100 bg-emerald-50/80 p-2.5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
                 <p className="text-xs font-extrabold text-emerald-700 dark:text-emerald-300">Quote received</p>
@@ -172,7 +175,9 @@ export function LandingPage() {
               </div>
               <div className="rounded-2xl border border-cyan-100 bg-cyan-50/80 p-2.5 shadow-sm dark:border-slate-700 dark:bg-slate-800">
                 <p className="text-xs font-extrabold text-cyan-700 dark:text-cyan-300">Project</p>
-                <p className="text-[11px] font-semibold text-slate-700 dark:text-slate-200">On track ✓</p>
+                <p className="inline-flex items-center justify-center gap-1 text-[11px] font-semibold text-slate-700 dark:text-slate-200">
+                  On track <Check size={11} />
+                </p>
               </div>
             </div>
 

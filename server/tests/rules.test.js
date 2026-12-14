@@ -7,6 +7,7 @@ import {
   evaluateContractCancellation,
   generateDaySlots,
 } from '../src/lib/policies.js';
+import { isValidEmail, validatePasswordStrength } from '../src/lib/validation.js';
 
 test('Plain-language translator converts bakery website need into Technology project & estimate', () => {
   const res = translatePlainNeed('I want customers to order cakes from my bakery online urgently');
@@ -101,4 +102,20 @@ test('Slot generator blocks booked slots, blocked slots, and holidays', () => {
   assert.equal(slots[0].available, false); // 09:00 booked
   assert.equal(slots[1].available, true);  // 10:00 free
   assert.equal(slots[2].available, false); // 11:00 blocked
+});
+
+test('Password and email validation enforce all security requirements', () => {
+  assert.equal(isValidEmail('maitri@skillbridge.in'), true);
+  assert.equal(isValidEmail('invalid-email'), false);
+
+  const weakShort = validatePasswordStrength('Ab1!');
+  assert.equal(weakShort.valid, false);
+  assert.equal(weakShort.checks.minLength, false);
+
+  const noSpecial = validatePasswordStrength('SkillBridge123');
+  assert.equal(noSpecial.valid, false);
+  assert.equal(noSpecial.checks.special, false);
+
+  const strong = validatePasswordStrength('SkillBridge@2026');
+  assert.equal(strong.valid, true);
 });

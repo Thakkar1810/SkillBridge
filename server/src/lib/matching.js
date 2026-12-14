@@ -57,7 +57,7 @@ export function scoreMatch({ project, provider, availability, quotePrice }) {
     reasons.push(`Brings ${provSkills.slice(0, 3).join(', ')} expertise`);
   }
   reasons.push(`${expYears}+ yrs experience${provider.verified ? ' · Verified ID' : ''}`);
-  reasons.push(`${rating.toFixed(1)}★ from ${provider.reviewCount || 0} reviews`);
+  reasons.push(`${rating.toFixed(1)}/5 from ${provider.reviewCount || 0} reviews`);
   reasons.push(budgetReason);
   reasons.push(isBusy ? 'Currently marked busy (alternate slots available)' : 'Available for new bookings');
 

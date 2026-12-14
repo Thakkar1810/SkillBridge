@@ -16,6 +16,7 @@ import {
   Plane,
   Scale,
   Sparkles,
+  Star,
   Sun,
   TrendingUp,
   X,
@@ -123,6 +124,26 @@ export function UserAvatar({ name = 'User', avatar = '', size = 'md', verified =
         </span>
       )}
     </div>
+  );
+}
+
+export function StarRating({ rating = 4.8, count, showStars = false, className = '' }) {
+  const val = Number(rating || 0);
+  if (showStars) {
+    return (
+      <span className={`inline-flex items-center gap-0.5 text-amber-400 ${className}`}>
+        {Array.from({ length: Math.max(1, Math.min(5, Math.round(val))) }).map((_, i) => (
+          <Star key={i} size={13} className="fill-amber-400 text-amber-400" />
+        ))}
+      </span>
+    );
+  }
+  return (
+    <span className={`inline-flex items-center gap-1 font-bold text-amber-600 dark:text-amber-300 ${className}`}>
+      <Star size={12} className="fill-amber-400 text-amber-400" />
+      <span>{val.toFixed(1)}</span>
+      {count !== undefined && <span className="font-normal text-slate-400">({count})</span>}
+    </span>
   );
 }
 

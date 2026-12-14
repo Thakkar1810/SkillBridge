@@ -4,9 +4,11 @@ import {
   AlertCircle,
   BadgeCheck,
   Bell,
+  Check,
   CheckCircle2,
   Heart,
   HelpCircle,
+  Lock,
   MessageSquare,
   Plus,
   Send,
@@ -15,6 +17,7 @@ import {
   Wallet,
 } from 'lucide-react';
 import { api, formatDate, formatINR, formatTimeAgo, useAuth } from '../lib/api';
+import { validatePasswordStrength } from '../lib/validation';
 import { StatusPill, TierBadge, UserAvatar } from '../components/Visuals';
 
 export function FavoritesPage() {
@@ -551,7 +554,10 @@ export function ProfileSettingsPage() {
     hourlyRateMax: user?.hourlyRateMax || 1200,
   });
   const [docForm, setDocForm] = useState({ title: 'Government ID / Portfolio Certificate', docType: 'id', fileName: '', dataUrl: '' });
+  const [pwForm, setPwForm] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' });
+  const [pwErr, setPwErr] = useState('');
   const [msg, setMsg] = useState('');
+  const pwCheck = validatePasswordStrength(pwForm.newPassword);
 
   const saveProfile = async (e) => {
     e.preventDefault();
@@ -573,6 +579,27 @@ export function ProfileSettingsPage() {
     await api('/verification/docs', { method: 'POST', data: docForm });
     await refreshMe();
     setMsg('Verification document submitted to Admin review queue!');
+  };
+
+  const changePassword = async (e) => {
+    e.preventDefault();
+    setPwErr('');
+    setMsg('');
+    if (!pwCheck.valid) {
+      setPwErr(pwCheck.message);
+      return;
+    }
+    if (pwForm.newPassword !== pwForm.confirmPassword) {
+      setPwErr('New password and confirm password must match.');
+      return;
+    }
+    try {
+      await api('/auth/change-password', { method: 'POST', data: pwForm });
+      setPwForm({ currentPassword: '', newPassword: '', confirmPassword: '' });
+      setMsg('Password updated securely.');
+    } catch (err) {
+      setPwErr(err.message);
+    }
   };
 
   return (
@@ -661,6 +688,54 @@ export function ProfileSettingsPage() {
           <button type="submit" className="sb-btn-primary text-xs">Submit for Admin Verification</button>
         </form>
       )}
+
+      <form onSubmit={changePassword} className="sb-card p-6 space-y-4">
+        <h2 className="flex items-center gap-2 text-base font-extrabold">
+          <Lock size={17} className="text-blue-600" /> Password & Account Security
+        </h2>
+        {pwErr && <p className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">{pwErr}</p>}
+        <div className="grid gap-3 sm:grid-cols-3">
+          <input
+            type="password"
+            required
+            value={pwForm.currentPassword}
+            onChange={(e) => setPwForm({ ...pwForm, currentPassword: e.target.value })}
+            placeholder="Current password"
+            className="sb-input text-xs"
+          />
+          <input
+            type="password"
+            required
+            value={pwForm.newPassword}
+            onChange={(e) => setPwForm({ ...pwForm, newPassword: e.target.value })}
+            placeholder="New strong password"
+            className="sb-input text-xs"
+          />
+          <input
+            type="password"
+            required
+            value={pwForm.confirmPassword}
+            onChange={(e) => setPwForm({ ...pwForm, confirmPassword: e.target.value })}
+            placeholder="Confirm new password"
+            className="sb-input text-xs"
+          />
+        </div>
+        <div className="flex flex-wrap gap-3 text-[11px]">
+          {[
+            { ok: pwCheck.checks.minLength, label: '8+ chars' },
+            { ok: pwCheck.checks.uppercase, label: 'Uppercase' },
+            { ok: pwCheck.checks.lowercase, label: 'Lowercase' },
+            { ok: pwCheck.checks.number, label: 'Number' },
+            { ok: pwCheck.checks.special, label: 'Special char' },
+            { ok: pwForm.confirmPassword.length > 0 && pwForm.newPassword === pwForm.confirmPassword, label: 'Matches' },
+          ].map((r) => (
+            <span key={r.label} className={`inline-flex items-center gap-1 font-semibold ${r.ok ? 'text-emerald-600' : 'text-slate-400'}`}>
+              <Check size={11} /> {r.label}
+            </span>
+          ))}
+        </div>
+        <button type="submit" className="sb-btn-outline text-xs">Update Password</button>
+      </form>
     </div>
   );
 }

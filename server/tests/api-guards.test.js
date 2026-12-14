@@ -52,11 +52,26 @@ test('Protected routes reject unauthenticated calls with 401', async () => {
       ['GET', '/api/admin/stats'],
       ['GET', '/api/chats'],
       ['GET', '/api/complaints'],
+      ['POST', '/api/auth/change-password'],
     ];
 
     for (const [method, path] of protectedEndpoints) {
       const res = await fetch(`${base}${path}`, { method });
       assert.equal(res.status, 401, `${method} ${path} should return 401`);
     }
+
+    const weakReg = await fetch(`${base}/api/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'Test User', email: 'test@example.com', password: 'weak' }),
+    });
+    assert.equal(weakReg.status, 400);
+
+    const badEmail = await fetch(`${base}/api/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'Test User', email: 'not-an-email', password: 'Strong@Password1' }),
+    });
+    assert.equal(badEmail.status, 400);
   });
 });

@@ -244,8 +244,8 @@ export function LiveChatWidget() {
       {/* Floating Launcher Pill */}
       <div className="flex items-center gap-2">
         {!open && (
-          <div className="hidden sm:block rounded-2xl border border-blue-100 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
-            Need help? Chat with us! 👋
+          <div className="hidden sm:flex items-center gap-2 rounded-2xl border border-blue-100 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 shadow-lg dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
+            <MessageCircle size={14} className="text-blue-600" /> Need help? Chat with us
           </div>
         )}
         <button
