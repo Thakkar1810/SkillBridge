@@ -63,19 +63,19 @@ export function PublicLayout() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-30 border-b border-blue-100/80 sb-glass dark:border-slate-800">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <Link to="/" className="flex items-center gap-3 shrink-0">
             <BrandLogo variant="nav" />
           </Link>
 
-          <nav className="hidden xl:flex items-center gap-1">
+          <nav className="hidden xl:flex items-center gap-0.5">
             {PUBLIC_LINKS.map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}
                 end={l.end}
                 className={({ isActive }) =>
-                  `rounded-full px-3.5 py-2 text-sm font-semibold transition ${
+                  `whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold transition ${
                     isActive
                       ? 'bg-blue-600 text-white shadow-sm'
                       : 'text-slate-700 hover:bg-blue-50 hover:text-blue-700 dark:text-slate-200 dark:hover:bg-slate-800'
@@ -87,7 +87,7 @@ export function PublicLayout() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2 shrink-0">
             <ThemeToggle />
             {user ? (
               <>
@@ -104,7 +104,7 @@ export function PublicLayout() {
                 </Link>
                 <Link
                   to="/app"
-                  className="hidden sm:inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white py-1 pl-1.5 pr-3 text-xs font-bold text-slate-800 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
+                  className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-blue-200 bg-white py-1 pl-1.5 pr-3 text-xs font-bold text-slate-800 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                 >
                   <UserAvatar name={user.name} size="xs" verified={user.verified} />
                   <span className="max-w-[90px] truncate">{user.name.split(' ')[0]}</span>
@@ -118,7 +118,7 @@ export function PublicLayout() {
                 </button>
               </>
             ) : (
-              <Link to="/login" className="sb-btn-primary text-sm py-2 px-4">
+              <Link to="/login" className="sb-btn-primary whitespace-nowrap text-xs py-2 px-4">
                 Sign In
               </Link>
             )}
@@ -421,11 +421,11 @@ export function AppLayout() {
               <Menu size={18} />
             </button>
             <div className="hidden md:flex items-center gap-1 text-sm font-medium text-slate-600 dark:text-slate-300">
-              <Link to="/" className="rounded-lg px-2.5 py-1 hover:bg-blue-50 dark:hover:bg-slate-800">Home</Link>
-              <Link to="/services" className="rounded-lg px-2.5 py-1 hover:bg-blue-50 dark:hover:bg-slate-800">Explore Services</Link>
-              <Link to="/professionals" className="rounded-lg px-2.5 py-1 hover:bg-blue-50 dark:hover:bg-slate-800">Find Professionals</Link>
-              <Link to="/businesses" className="rounded-lg px-2.5 py-1 hover:bg-blue-50 dark:hover:bg-slate-800">Find Businesses</Link>
-              <Link to="/post-project" className="rounded-lg px-2.5 py-1 hover:bg-blue-50 dark:hover:bg-slate-800">Post a Project</Link>
+              <Link to="/" className="whitespace-nowrap rounded-lg px-2.5 py-1 hover:bg-blue-50 dark:hover:bg-slate-800">Home</Link>
+              <Link to="/services" className="whitespace-nowrap rounded-lg px-2.5 py-1 hover:bg-blue-50 dark:hover:bg-slate-800">Explore Services</Link>
+              <Link to="/professionals" className="whitespace-nowrap rounded-lg px-2.5 py-1 hover:bg-blue-50 dark:hover:bg-slate-800">Find Professionals</Link>
+              <Link to="/businesses" className="whitespace-nowrap rounded-lg px-2.5 py-1 hover:bg-blue-50 dark:hover:bg-slate-800">Find Businesses</Link>
+              <Link to="/post-project" className="whitespace-nowrap rounded-lg px-2.5 py-1 hover:bg-blue-50 dark:hover:bg-slate-800">Post a Project</Link>
             </div>
             <form onSubmit={handleQuickSearch} className="relative hidden sm:block lg:hidden xl:block w-56">
               <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />

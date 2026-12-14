@@ -131,8 +131,8 @@ export function BookingDetailPage() {
         </div>
       </div>
 
-      {err && <div className="rounded-xl bg-rose-50 px-4 py-2.5 text-xs font-bold text-rose-700">{err}</div>}
-      {msg && <div className="rounded-xl bg-emerald-50 px-4 py-2.5 text-xs font-bold text-emerald-700">{msg}</div>}
+      {err && <div className="rounded-xl bg-rose-50 px-4 py-2.5 text-xs font-bold text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">{err}</div>}
+      {msg && <div className="rounded-xl bg-emerald-50 px-4 py-2.5 text-xs font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">{msg}</div>}
 
       <div className="sb-card p-6 grid gap-6 md:grid-cols-2">
         <div className="space-y-3 text-sm">

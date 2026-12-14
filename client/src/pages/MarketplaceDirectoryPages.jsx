@@ -332,7 +332,7 @@ export function BusinessesPage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6">
-      <section className="rounded-3xl border border-blue-100 bg-gradient-to-r from-[#eef5ff] via-white to-[#dff3ff] px-6 py-8 dark:border-slate-800 dark:from-slate-900 dark:to-blue-950/60 sm:px-10">
+      <section className="rounded-3xl border border-blue-100 bg-gradient-to-r from-[#eef5ff] via-white to-[#dff3ff] px-6 py-8 dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/60 sm:px-10">
         <div className="max-w-2xl space-y-3">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 border border-blue-200 dark:bg-blue-950 dark:text-sky-300">
             <Building2 size={13} /> Verified Agencies & Local Businesses

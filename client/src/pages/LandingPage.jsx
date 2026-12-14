@@ -405,41 +405,41 @@ export function LandingPage() {
         </div>
 
         <div className="grid gap-6 md:grid-cols-3">
-          <div className="rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-indigo-50 p-6 shadow-sm dark:border-slate-800 dark:from-slate-900 dark:to-blue-950/40">
+          <div className="rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-indigo-50 p-6 shadow-sm dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/60">
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-md">
               <Target size={22} />
             </div>
-            <h3 className="text-lg font-bold">Smart Matching</h3>
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Smart Matching</h3>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
               Explainable 5-factor BridgeMatch™ scores show exactly why a professional fits your budget, skills, and schedule.
             </p>
-            <Link to="/professionals" className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-600 hover:underline">
+            <Link to="/professionals" className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-blue-600 hover:underline dark:text-sky-400">
               Browse professionals <ArrowRight size={14} />
             </Link>
           </div>
 
-          <div className="rounded-3xl border border-cyan-100 bg-gradient-to-br from-cyan-50 via-white to-teal-50 p-6 shadow-sm dark:border-slate-800 dark:from-slate-900 dark:to-cyan-950/40">
+          <div className="rounded-3xl border border-cyan-100 bg-gradient-to-br from-cyan-50 via-white to-teal-50 p-6 shadow-sm dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-cyan-950/60">
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-teal-500 text-white shadow-md">
               <Scale size={22} />
             </div>
-            <h3 className="text-lg font-bold">Fair Price Negotiation</h3>
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Fair Price Negotiation</h3>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
               Discuss and finalize clear prices with transparent counter-offer history and policy-protected cancellations.
             </p>
-            <Link to="/post-project" className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-teal-600 hover:underline">
+            <Link to="/post-project" className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-teal-600 hover:underline dark:text-teal-400">
               Estimate your project <ArrowRight size={14} />
             </Link>
           </div>
 
-          <div className="rounded-3xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-purple-50 p-6 shadow-sm dark:border-slate-800 dark:from-slate-900 dark:to-purple-950/40">
+          <div className="rounded-3xl border border-violet-100 bg-gradient-to-br from-violet-50 via-white to-purple-50 p-6 shadow-sm dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-purple-950/60">
             <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-violet-600 text-white shadow-md">
               <Trophy size={22} />
             </div>
-            <h3 className="text-lg font-bold">Project Milestones</h3>
+            <h3 className="text-lg font-bold text-slate-900 dark:text-white">Project Milestones</h3>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
               Track progress step-by-step and release escrow funds only when you approve each deliverable.
             </p>
-            <Link to="/how-it-works" className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-violet-600 hover:underline">
+            <Link to="/how-it-works" className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-violet-600 hover:underline dark:text-violet-400">
               See how milestones work <ArrowRight size={14} />
             </Link>
           </div>

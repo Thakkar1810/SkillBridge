@@ -67,7 +67,7 @@ function MemberOverview() {
   return (
     <div className="space-y-6">
       {/* Welcome Banner matching SkillBridge Customer Dashboard Overview.png */}
-      <div className="relative overflow-hidden rounded-3xl border border-blue-100 bg-gradient-to-r from-[#eef5ff] via-white to-[#d9f0ff] px-6 py-6 shadow-sm dark:border-slate-800 dark:from-slate-900 dark:to-blue-950/60">
+      <div className="relative overflow-hidden rounded-3xl border border-blue-100 bg-gradient-to-r from-[#eef5ff] via-white to-[#d9f0ff] px-6 py-6 shadow-sm dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/60">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl font-extrabold sm:text-3xl">
@@ -90,12 +90,12 @@ function MemberOverview() {
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <div className="sb-card p-5 flex items-center justify-between">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-950">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-sky-300">
               <CalendarCheck size={22} />
             </div>
             <div>
               <p className="text-2xl font-extrabold">{bookings.length}</p>
-              <p className="text-xs text-slate-500">Total Bookings</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Total Bookings</p>
             </div>
           </div>
           <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-bold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
@@ -105,12 +105,12 @@ function MemberOverview() {
 
         <div className="sb-card p-5 flex items-center justify-between">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-300">
               <Briefcase size={22} />
             </div>
             <div>
               <p className="text-2xl font-extrabold">{projects.length}</p>
-              <p className="text-xs text-slate-500">{isProvider ? 'Open & Quoted' : 'Active Projects'}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{isProvider ? 'Open & Quoted' : 'Active Projects'}</p>
             </div>
           </div>
           <span className="rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-blue-700 dark:bg-blue-950 dark:text-sky-300">
@@ -120,12 +120,12 @@ function MemberOverview() {
 
         <div className="sb-card p-5 flex items-center justify-between">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-300">
               <Star size={22} />
             </div>
             <div>
               <p className="text-2xl font-extrabold">{Number(user.ratingAvg || 4.8).toFixed(1)}</p>
-              <p className="text-xs text-slate-500">Your Rating</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Your Rating</p>
             </div>
           </div>
           <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-700 dark:bg-amber-950 dark:text-amber-300">
@@ -135,15 +135,15 @@ function MemberOverview() {
 
         <div className="sb-card p-5 flex items-center justify-between">
           <div className="flex items-center gap-3.5">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-50 text-cyan-600 dark:bg-cyan-950">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cyan-50 text-cyan-600 dark:bg-cyan-950/70 dark:text-cyan-300">
               <Wallet size={22} />
             </div>
             <div>
               <p className="text-2xl font-extrabold">{formatINR(user.walletBalance)}</p>
-              <p className="text-xs text-slate-500">Wallet Balance</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Wallet Balance</p>
             </div>
           </div>
-          <Link to="/app/payments" className="text-xs font-bold text-blue-600 hover:underline">
+          <Link to="/app/payments" className="text-xs font-bold text-blue-600 hover:underline dark:text-sky-400">
             View Wallet →
           </Link>
         </div>
@@ -346,7 +346,7 @@ function AdminOverview() {
   return (
     <div className="space-y-6">
       {/* Welcome Back Admin Banner */}
-      <div className="rounded-3xl border border-blue-100 bg-gradient-to-r from-[#eef5ff] via-white to-[#dff3ff] px-6 py-6 dark:border-slate-800 dark:from-slate-900 dark:to-blue-950/60">
+      <div className="rounded-3xl border border-blue-100 bg-gradient-to-r from-[#eef5ff] via-white to-[#dff3ff] px-6 py-6 dark:border-slate-800 dark:from-slate-900 dark:via-slate-900 dark:to-blue-950/60">
         <h1 className="text-2xl font-extrabold sm:text-3xl">Welcome Back, Admin</h1>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
           Here’s what’s happening across your SkillBridge platform today.

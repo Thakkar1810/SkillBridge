@@ -169,7 +169,7 @@ export function ProjectDetailPage() {
         </div>
       </div>
 
-      {err && <div className="rounded-xl bg-rose-50 px-4 py-2.5 text-xs font-bold text-rose-700">{err}</div>}
+      {err && <div className="rounded-xl bg-rose-50 px-4 py-2.5 text-xs font-bold text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">{err}</div>}
 
       {/* Project Summary */}
       <div className="sb-card p-6 space-y-4">
@@ -208,7 +208,7 @@ export function ProjectDetailPage() {
                   </div>
                   <button
                     onClick={() => setMatchModal(m)}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-extrabold text-emerald-700 hover:bg-emerald-100 cursor-pointer"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-extrabold text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 cursor-pointer"
                   >
                     {m.score}% Match <Info size={12} />
                   </button>
@@ -289,7 +289,7 @@ export function ProjectDetailPage() {
                         {appItem.match && (
                           <button
                             onClick={() => setMatchModal(appItem.match)}
-                            className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-extrabold text-emerald-700 cursor-pointer"
+                            className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-extrabold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 cursor-pointer"
                           >
                             {appItem.match.score}% Match <Info size={12} />
                           </button>
@@ -497,8 +497,8 @@ export function ContractDetailPage() {
         </div>
       </div>
 
-      {err && <div className="rounded-xl bg-rose-50 px-4 py-2.5 text-xs font-bold text-rose-700">{err}</div>}
-      {msg && <div className="rounded-xl bg-emerald-50 px-4 py-2.5 text-xs font-bold text-emerald-700">{msg}</div>}
+      {err && <div className="rounded-xl bg-rose-50 px-4 py-2.5 text-xs font-bold text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">{err}</div>}
+      {msg && <div className="rounded-xl bg-emerald-50 px-4 py-2.5 text-xs font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">{msg}</div>}
 
       {/* Escrow Summary */}
       <div className="sb-card p-6 flex flex-wrap items-center justify-between gap-4">

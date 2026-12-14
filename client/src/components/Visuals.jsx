@@ -191,17 +191,17 @@ export function StatusPill({ status = 'pending' }) {
 }
 
 const SECTOR_CONFIG = {
-  Healthcare: { Icon: HeartPulse, box: 'bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-300', grad: 'from-rose-500 via-pink-500 to-red-400', banner: 'from-rose-100 via-pink-50 to-white dark:from-rose-950 dark:to-slate-900' },
-  Technology: { Icon: Code2, box: 'bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-300', grad: 'from-blue-600 via-indigo-600 to-cyan-500', banner: 'from-blue-100 via-sky-50 to-white dark:from-blue-950 dark:to-slate-900' },
-  Education: { Icon: GraduationCap, box: 'bg-violet-50 text-violet-600 dark:bg-violet-950/60 dark:text-violet-300', grad: 'from-violet-600 via-purple-500 to-indigo-500', banner: 'from-violet-100 via-purple-50 to-white dark:from-violet-950 dark:to-slate-900' },
-  'Home Services': { Icon: Home, box: 'bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-300', grad: 'from-amber-500 via-orange-500 to-yellow-500', banner: 'from-amber-100 via-orange-50 to-white dark:from-amber-950 dark:to-slate-900' },
-  'Business & Finance': { Icon: TrendingUp, box: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300', grad: 'from-emerald-600 via-teal-500 to-cyan-500', banner: 'from-emerald-100 via-teal-50 to-white dark:from-emerald-950 dark:to-slate-900' },
-  'Design & Creative': { Icon: Palette, box: 'bg-fuchsia-50 text-fuchsia-600 dark:bg-fuchsia-950/60 dark:text-fuchsia-300', grad: 'from-fuchsia-600 via-purple-500 to-pink-500', banner: 'from-fuchsia-100 via-pink-50 to-white dark:from-fuchsia-950 dark:to-slate-900' },
-  'Digital Marketing': { Icon: Megaphone, box: 'bg-sky-50 text-sky-600 dark:bg-sky-950/60 dark:text-sky-300', grad: 'from-sky-500 via-blue-600 to-cyan-500', banner: 'from-sky-100 via-blue-50 to-white dark:from-sky-950 dark:to-slate-900' },
-  'Photography & Events': { Icon: Camera, box: 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-300', grad: 'from-slate-800 via-indigo-700 to-blue-600', banner: 'from-indigo-100 via-slate-100 to-white dark:from-indigo-950 dark:to-slate-900' },
-  'Legal & Compliance': { Icon: Scale, box: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300', grad: 'from-slate-700 via-blue-800 to-indigo-700', banner: 'from-slate-200 via-slate-50 to-white dark:from-slate-800 dark:to-slate-900' },
-  'Travel & Hospitality': { Icon: Plane, box: 'bg-cyan-50 text-cyan-600 dark:bg-cyan-950/60 dark:text-cyan-300', grad: 'from-cyan-500 via-sky-500 to-blue-500', banner: 'from-cyan-100 via-sky-50 to-white dark:from-cyan-950 dark:to-slate-900' },
-  'Automotive & Repairs': { Icon: Car, box: 'bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-300', grad: 'from-orange-500 via-red-500 to-amber-500', banner: 'from-orange-100 via-amber-50 to-white dark:from-orange-950 dark:to-slate-900' },
+  Healthcare: { Icon: HeartPulse, box: 'bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-300', grad: 'from-rose-500 via-pink-500 to-red-400', banner: 'from-rose-100 via-pink-50 to-white dark:from-rose-950 dark:via-slate-900 dark:to-slate-900' },
+  Technology: { Icon: Code2, box: 'bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-300', grad: 'from-blue-600 via-indigo-600 to-cyan-500', banner: 'from-blue-100 via-sky-50 to-white dark:from-blue-950 dark:via-slate-900 dark:to-slate-900' },
+  Education: { Icon: GraduationCap, box: 'bg-violet-50 text-violet-600 dark:bg-violet-950/60 dark:text-violet-300', grad: 'from-violet-600 via-purple-500 to-indigo-500', banner: 'from-violet-100 via-purple-50 to-white dark:from-violet-950 dark:via-slate-900 dark:to-slate-900' },
+  'Home Services': { Icon: Home, box: 'bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-300', grad: 'from-amber-500 via-orange-500 to-yellow-500', banner: 'from-amber-100 via-orange-50 to-white dark:from-amber-950 dark:via-slate-900 dark:to-slate-900' },
+  'Business & Finance': { Icon: TrendingUp, box: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-300', grad: 'from-emerald-600 via-teal-500 to-cyan-500', banner: 'from-emerald-100 via-teal-50 to-white dark:from-emerald-950 dark:via-slate-900 dark:to-slate-900' },
+  'Design & Creative': { Icon: Palette, box: 'bg-fuchsia-50 text-fuchsia-600 dark:bg-fuchsia-950/60 dark:text-fuchsia-300', grad: 'from-fuchsia-600 via-purple-500 to-pink-500', banner: 'from-fuchsia-100 via-pink-50 to-white dark:from-fuchsia-950 dark:via-slate-900 dark:to-slate-900' },
+  'Digital Marketing': { Icon: Megaphone, box: 'bg-sky-50 text-sky-600 dark:bg-sky-950/60 dark:text-sky-300', grad: 'from-sky-500 via-blue-600 to-cyan-500', banner: 'from-sky-100 via-blue-50 to-white dark:from-sky-950 dark:via-slate-900 dark:to-slate-900' },
+  'Photography & Events': { Icon: Camera, box: 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-300', grad: 'from-slate-800 via-indigo-700 to-blue-600', banner: 'from-indigo-100 via-slate-100 to-white dark:from-indigo-950 dark:via-slate-900 dark:to-slate-900' },
+  'Legal & Compliance': { Icon: Scale, box: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300', grad: 'from-slate-700 via-blue-800 to-indigo-700', banner: 'from-slate-200 via-slate-50 to-white dark:from-slate-800 dark:via-slate-900 dark:to-slate-900' },
+  'Travel & Hospitality': { Icon: Plane, box: 'bg-cyan-50 text-cyan-600 dark:bg-cyan-950/60 dark:text-cyan-300', grad: 'from-cyan-500 via-sky-500 to-blue-500', banner: 'from-cyan-100 via-sky-50 to-white dark:from-cyan-950 dark:via-slate-900 dark:to-slate-900' },
+  'Automotive & Repairs': { Icon: Car, box: 'bg-orange-50 text-orange-600 dark:bg-orange-950/60 dark:text-orange-300', grad: 'from-orange-500 via-red-500 to-amber-500', banner: 'from-orange-100 via-amber-50 to-white dark:from-orange-950 dark:via-slate-900 dark:to-slate-900' },
 };
 
 export function getSectorMeta(category = '') {
@@ -210,7 +210,7 @@ export function getSectorMeta(category = '') {
       Icon: Briefcase,
       box: 'bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-300',
       grad: 'from-blue-600 via-cyan-500 to-indigo-600',
-      banner: 'from-blue-100 via-cyan-50 to-white dark:from-blue-950 dark:to-slate-900',
+      banner: 'from-blue-100 via-cyan-50 to-white dark:from-blue-950 dark:via-slate-900 dark:to-slate-900',
     }
   );
 }

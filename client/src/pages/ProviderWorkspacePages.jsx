@@ -75,7 +75,7 @@ export function MyServicesPage() {
         <p className="text-xs text-slate-500">Create and manage clear service packages customers can book directly.</p>
       </div>
 
-      {msg && <div className="rounded-xl bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-700">{msg}</div>}
+      {msg && <div className="rounded-xl bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">{msg}</div>}
 
       <form onSubmit={submit} className="sb-card p-6 space-y-4">
         <h2 className="flex items-center gap-2 text-base font-extrabold">
@@ -181,7 +181,7 @@ export function AvailabilityPage() {
         </p>
       </div>
 
-      {msg && <div className="rounded-xl bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-700">{msg}</div>}
+      {msg && <div className="rounded-xl bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">{msg}</div>}
 
       <div className="sb-card p-6 space-y-5">
         <label className="flex items-center justify-between rounded-2xl bg-amber-50/70 p-4 dark:bg-slate-800 cursor-pointer">

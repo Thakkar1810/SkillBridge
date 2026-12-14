@@ -263,7 +263,7 @@ export function ServiceDetailPage() {
               </label>
 
               {slotData?.busy ? (
-                <p className="rounded-xl bg-amber-50 p-3 text-xs font-semibold text-amber-800">
+                <p className="rounded-xl bg-amber-50 p-3 text-xs font-semibold text-amber-800 dark:bg-amber-950/60 dark:text-amber-200">
                   Provider is currently marked busy. Check Smart Alternatives below.
                 </p>
               ) : (slotData?.slots || []).length === 0 ? (

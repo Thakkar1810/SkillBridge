@@ -318,7 +318,7 @@ export function WalletPaymentsPage() {
         </div>
       </div>
 
-      {msg && <div className="rounded-xl bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-700">{msg}</div>}
+      {msg && <div className="rounded-xl bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">{msg}</div>}
 
       <div className="grid gap-6 lg:grid-cols-2">
         <div className="sb-card p-5 space-y-3">
@@ -405,7 +405,7 @@ export function CancellationsPage() {
         <h1 className="text-2xl font-extrabold">Cancellations & Policy Audit</h1>
         <p className="text-xs text-slate-500">Transparent policy calculations and pro-rata refund triggers.</p>
       </div>
-      {msg && <div className="rounded-xl bg-blue-50 px-4 py-2 text-xs font-bold text-blue-700">{msg}</div>}
+      {msg && <div className="rounded-xl bg-blue-50 px-4 py-2 text-xs font-bold text-blue-700 dark:bg-blue-950/60 dark:text-sky-300">{msg}</div>}
       {items.length === 0 ? (
         <div className="sb-card p-6 text-xs text-slate-500">No cancellation records.</div>
       ) : (
@@ -621,7 +621,7 @@ export function ProfileSettingsPage() {
         </div>
       </div>
 
-      {msg && <div className="rounded-xl bg-emerald-50 px-4 py-2.5 text-xs font-bold text-emerald-700">{msg}</div>}
+      {msg && <div className="rounded-xl bg-emerald-50 px-4 py-2.5 text-xs font-bold text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">{msg}</div>}
 
       <form onSubmit={saveProfile} className="sb-card p-6 space-y-4">
         <h2 className="text-base font-extrabold">Profile Details</h2>
@@ -693,7 +693,7 @@ export function ProfileSettingsPage() {
         <h2 className="flex items-center gap-2 text-base font-extrabold">
           <Lock size={17} className="text-blue-600" /> Password & Account Security
         </h2>
-        {pwErr && <p className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700">{pwErr}</p>}
+        {pwErr && <p className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">{pwErr}</p>}
         <div className="grid gap-3 sm:grid-cols-3">
           <input
             type="password"
